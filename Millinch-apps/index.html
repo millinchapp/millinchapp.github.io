@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Millinch">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#171b21">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Millinch</title>
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1216);--ink:light-dark(#15181d,#eef0f3);--card:light-dark(#ffffff,#181c22);--band:#171b21;--glow:#2b323c;--panel:rgba(255,255,255,.04);--pline:rgba(255,255,255,.08);--bink:#f2f4f7;--bsub:#aeb6c0;--field:#222830;--fline:#3a424d;--muted:light-dark(#5b6470,#9aa3ae);--line:light-dark(#dde1e6,#2a3038);--red:#e2372b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+#top{padding-top:max(clamp(24px,4vw,56px),calc(env(safe-area-inset-top) + 14px))}
+#more{padding-bottom:max(clamp(24px,4vw,56px),calc(env(safe-area-inset-bottom) + 20px))}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:radial-gradient(ellipse 90% 70% at 50% -10%,var(--glow),var(--band) 70%);color:var(--bink);color-scheme:dark;transition:background .3s}
+#top.bp{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 750 420%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.17%22%3E%3Cg font-family=%22Arial,Helvetica,sans-serif%22 %3E%3Cpath d=%22M60 60H560V360H60Z%22 stroke-width=%226%22/%3E%3Cpath d=%22M66 66H554V354H66Z%22 stroke-width=%221%22/%3E%3Cpath d=%22M260 60V150M260 190V220M60 220H120M160 220H300M340 220H560M420 60V120M420 160V220M220 220V360M330 220V280M330 320V360%22 stroke-width=%224%22/%3E%3Cpath d=%22M260 190A40 40 0 0 0 220 150L260 150%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M160 220A40 40 0 0 1 120 260L120 220%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M340 220A40 40 0 0 0 300 260L300 220%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M420 160A40 40 0 0 1 460 120L420 120%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M330 320A40 40 0 0 1 370 280L330 280%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M300 360A40 40 0 0 1 340 400%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M110 57H190M110 63H190%22 stroke-width=%221%22/%3E%3Cpath d=%22M310 57H370M310 63H370%22 stroke-width=%221%22/%3E%3Cpath d=%22M460 57H520M460 63H520%22 stroke-width=%221%22/%3E%3Cpath d=%22M100 357H170M100 363H170%22 stroke-width=%221%22/%3E%3Cpath d=%22M400 357H500M400 363H500%22 stroke-width=%221%22/%3E%3Cpath d=%22M57 110V170M63 110V170%22 stroke-width=%221%22/%3E%3Cpath d=%22M557 260V320M563 260V320%22 stroke-width=%221%22/%3E%3Cpath d=%22M270 70H410V110M270 70V120M270 100H400V100%22 stroke-width=%221%22/%3E%3Crect x=%22320%22 y=%2274%22 width=%2228%22 height=%2218%22 rx=%223%22 stroke-width=%221%22/%3E%3Ccircle cx=%22385%22 cy=%2284%22 r=%226%22 stroke-width=%221%22/%3E%3Crect x=%22305%22 y=%22150%22 width=%2270%22 height=%2230%22 stroke-width=%221%22/%3E%3Crect x=%22230%22 y=%22300%22 width=%2290%22 height=%2250%22 rx=%228%22 stroke-width=%221%22/%3E%3Cellipse cx=%22250%22 cy=%22245%22 rx=%2210%22 ry=%2213%22 stroke-width=%221%22/%3E%3Crect x=%22280%22 y=%22230%22 width=%2238%22 height=%2222%22 rx=%223%22 stroke-width=%221%22/%3E%3Crect x=%22440%22 y=%22250%22 width=%2290%22 height=%2270%22 stroke-width=%221%22/%3E%3Cpath d=%22M440 268H530%22 stroke-width=%221%22/%3E%3Crect x=%2290%22 y=%22250%22 width=%2270%22 height=%2260%22 stroke-width=%221%22/%3E%3Cpath d=%22M90 266H160%22 stroke-width=%221%22/%3E%3Cpath d=%22M60 30H560M60 22V38M560 22V38M260 24V36M420 24V36%22 stroke-width=%221%22/%3E%3Cpath d=%22M30 60V360M22 60H38M22 360H38M22 220H38%22 stroke-width=%221%22/%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22140%22 y=%2226%22 font-size=%2211%22 %3E16%27-0%22%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22318%22 y=%2226%22 font-size=%2211%22 %3E13%27-0%22%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22470%22 y=%2226%22 font-size=%2211%22 %3E11%27-0%22%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%2226%22 y=%22150%22 font-size=%2211%22 transform=%22rotate%28-90 26 150%29%22 text-anchor=%22middle%22%3E11%27-6%22%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%2226%22 y=%22290%22 font-size=%2211%22 transform=%22rotate%28-90 26 290%29%22 text-anchor=%22middle%22%3E10%27-0%22%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22120%22 y=%22140%22 font-size=%2213%22 %3ELIVING%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22118%22 y=%22156%22 font-size=%2210%22 %3E16%27-0%22 x 11%27-6%22%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22300%22 y=%22140%22 font-size=%2213%22 %3EKITCHEN%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22450%22 y=%2295%22 font-size=%2213%22 %3EBED 2%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22250%22 y=%22282%22 font-size=%2212%22 %3EBATH%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%2295%22 y=%22340%22 font-size=%2213%22 %3EBED 3%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22430%22 y=%22345%22 font-size=%2213%22 %3EPRIMARY%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22450%22 y=%22195%22 font-size=%2210%22 %3ECLOSET%3C/text%3E%3Ccircle cx=%22600%22 cy=%2295%22 r=%2218%22 stroke-width=%221%22/%3E%3Cpath d=%22M600 73L607 103L600 97L593 103Z%22 stroke-width=%221%22/%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22595%22 y=%2268%22 font-size=%2211%22 %3EN%3C/text%3E%3Crect x=%22580%22 y=%22290%22 width=%22150%22 height=%2270%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M580 312H730M580 336H730%22 stroke-width=%221%22/%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22588%22 y=%22306%22 font-size=%2211%22 %3EFLOOR PLAN%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22588%22 y=%22329%22 font-size=%2210%22 %3ESCALE 1/4%22 = 1%27-0%22%3C/text%3E%3Ctext fill=%22%23fff%22 fill-opacity=%22.19%22 stroke=%22none%22 x=%22588%22 y=%22352%22 font-size=%2210%22 %3ESHEET A-1%3C/text%3E%3C/g%3E%3C/svg%3E") no-repeat right -40px top 6px/min(760px,118%) auto,linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse 90% 70% at 50% -10%,var(--glow),var(--band) 70%)}
+#top.bpl{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 750 420%22 fill=%22none%22 stroke=%22%231f4f86%22 stroke-opacity=%22.2%22%3E%3Cg font-family=%22Arial,Helvetica,sans-serif%22 %3E%3Cpath d=%22M60 60H560V360H60Z%22 stroke-width=%226%22/%3E%3Cpath d=%22M66 66H554V354H66Z%22 stroke-width=%221%22/%3E%3Cpath d=%22M260 60V150M260 190V220M60 220H120M160 220H300M340 220H560M420 60V120M420 160V220M220 220V360M330 220V280M330 320V360%22 stroke-width=%224%22/%3E%3Cpath d=%22M260 190A40 40 0 0 0 220 150L260 150%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M160 220A40 40 0 0 1 120 260L120 220%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M340 220A40 40 0 0 0 300 260L300 220%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M420 160A40 40 0 0 1 460 120L420 120%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M330 320A40 40 0 0 1 370 280L330 280%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M300 360A40 40 0 0 1 340 400%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M110 57H190M110 63H190%22 stroke-width=%221%22/%3E%3Cpath d=%22M310 57H370M310 63H370%22 stroke-width=%221%22/%3E%3Cpath d=%22M460 57H520M460 63H520%22 stroke-width=%221%22/%3E%3Cpath d=%22M100 357H170M100 363H170%22 stroke-width=%221%22/%3E%3Cpath d=%22M400 357H500M400 363H500%22 stroke-width=%221%22/%3E%3Cpath d=%22M57 110V170M63 110V170%22 stroke-width=%221%22/%3E%3Cpath d=%22M557 260V320M563 260V320%22 stroke-width=%221%22/%3E%3Cpath d=%22M270 70H410V110M270 70V120M270 100H400V100%22 stroke-width=%221%22/%3E%3Crect x=%22320%22 y=%2274%22 width=%2228%22 height=%2218%22 rx=%223%22 stroke-width=%221%22/%3E%3Ccircle cx=%22385%22 cy=%2284%22 r=%226%22 stroke-width=%221%22/%3E%3Crect x=%22305%22 y=%22150%22 width=%2270%22 height=%2230%22 stroke-width=%221%22/%3E%3Crect x=%22230%22 y=%22300%22 width=%2290%22 height=%2250%22 rx=%228%22 stroke-width=%221%22/%3E%3Cellipse cx=%22250%22 cy=%22245%22 rx=%2210%22 ry=%2213%22 stroke-width=%221%22/%3E%3Crect x=%22280%22 y=%22230%22 width=%2238%22 height=%2222%22 rx=%223%22 stroke-width=%221%22/%3E%3Crect x=%22440%22 y=%22250%22 width=%2290%22 height=%2270%22 stroke-width=%221%22/%3E%3Cpath d=%22M440 268H530%22 stroke-width=%221%22/%3E%3Crect x=%2290%22 y=%22250%22 width=%2270%22 height=%2260%22 stroke-width=%221%22/%3E%3Cpath d=%22M90 266H160%22 stroke-width=%221%22/%3E%3Cpath d=%22M60 30H560M60 22V38M560 22V38M260 24V36M420 24V36%22 stroke-width=%221%22/%3E%3Cpath d=%22M30 60V360M22 60H38M22 360H38M22 220H38%22 stroke-width=%221%22/%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22140%22 y=%2226%22 font-size=%2211%22 %3E16%27-0%22%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22318%22 y=%2226%22 font-size=%2211%22 %3E13%27-0%22%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22470%22 y=%2226%22 font-size=%2211%22 %3E11%27-0%22%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%2226%22 y=%22150%22 font-size=%2211%22 transform=%22rotate%28-90 26 150%29%22 text-anchor=%22middle%22%3E11%27-6%22%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%2226%22 y=%22290%22 font-size=%2211%22 transform=%22rotate%28-90 26 290%29%22 text-anchor=%22middle%22%3E10%27-0%22%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22120%22 y=%22140%22 font-size=%2213%22 %3ELIVING%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22118%22 y=%22156%22 font-size=%2210%22 %3E16%27-0%22 x 11%27-6%22%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22300%22 y=%22140%22 font-size=%2213%22 %3EKITCHEN%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22450%22 y=%2295%22 font-size=%2213%22 %3EBED 2%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22250%22 y=%22282%22 font-size=%2212%22 %3EBATH%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%2295%22 y=%22340%22 font-size=%2213%22 %3EBED 3%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22430%22 y=%22345%22 font-size=%2213%22 %3EPRIMARY%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22450%22 y=%22195%22 font-size=%2210%22 %3ECLOSET%3C/text%3E%3Ccircle cx=%22600%22 cy=%2295%22 r=%2218%22 stroke-width=%221%22/%3E%3Cpath d=%22M600 73L607 103L600 97L593 103Z%22 stroke-width=%221%22/%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22595%22 y=%2268%22 font-size=%2211%22 %3EN%3C/text%3E%3Crect x=%22580%22 y=%22290%22 width=%22150%22 height=%2270%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M580 312H730M580 336H730%22 stroke-width=%221%22/%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22588%22 y=%22306%22 font-size=%2211%22 %3EFLOOR PLAN%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22588%22 y=%22329%22 font-size=%2210%22 %3ESCALE 1/4%22 = 1%27-0%22%3C/text%3E%3Ctext fill=%22%231f4f86%22 fill-opacity=%22.3%22 stroke=%22none%22 x=%22588%22 y=%22352%22 font-size=%2210%22 %3ESHEET A-1%3C/text%3E%3C/g%3E%3C/svg%3E") no-repeat right -40px top 6px/min(760px,118%) auto,linear-gradient(rgba(31,79,134,.11) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(31,79,134,.11) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(31,79,134,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(31,79,134,.05) 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse 90% 70% at 50% -10%,var(--glow),var(--band) 70%)}
+#top h1{font-size:clamp(30px,6vw,48px)}
+#top p{margin:6px 0 0;max-width:62ch;color:var(--bsub)}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+#set>summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--bsub);border:1.5px solid transparent}
+#set>summary::-webkit-details-marker{display:none}
+#set>summary:hover,#set[open] summary{color:var(--bink);border-color:var(--fline);background:var(--field)}
+#set>summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pop{position:absolute;right:0;top:54px;z-index:5;width:min(260px,calc(100vw - 32px));display:grid;gap:14px;padding:16px;border-radius:14px;background:var(--field);border:1px solid var(--fline);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.pop label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--bsub)}
+.pop select{min-height:44px;font:600 16px Barlow,sans-serif;padding:0 10px;border:1.5px solid var(--fline);border-radius:10px;background:var(--band);color:var(--bink)}
+.pop select:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#tape{display:block;width:100%;height:150px;margin:20px 0 4px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:8px}
+#tape.drag{cursor:grabbing}
+#tape:focus{outline:none}
+#tape:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+#top p.hint{margin:0 0 16px;font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:720px}
+.f{display:grid;gap:4px;align-content:start}
+.f .hd{display:flex;justify-content:space-between;align-items:center;gap:2px}
+.f label{font-weight:600;font-size:15px;color:var(--bsub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f input{width:100%;font:700 clamp(24px,6.4vw,36px)/1.1 "Barlow Condensed",sans-serif;padding:10px;border:1.5px solid var(--fline);border-radius:10px;background:var(--field);color:var(--bink);transition:border-color .15s}
+.f input:focus{border-color:var(--red);outline:0}
+.f.bad input{border-color:var(--red)}
+#note{margin-top:10px;font-size:15px;color:var(--bsub);min-height:1.55em;max-width:720px}
+#note.bad{color:var(--red);font-weight:600}
+.cp{flex:none;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--bsub)}
+.cp:hover{color:var(--bink);background:var(--panel)}
+.cp.ok{color:var(--red)}
+</style>
+<header id="top" class="band">
+ <div class="wrap">
+  <div class="tr">
+   <h1>Millinch</h1>
+   <details id="set"><summary aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></summary>
+    <div class="pop">
+     <label>Theme<select id="theme"></select></label>
+     <label>Round fractions to<select id="prec"><option value="8">1/8"</option><option value="16">1/16"</option><option value="32">1/32"</option><option value="64">1/64"</option></select></label>
+    </div>
+   </details>
+  </div>
+  <p>Millimeters, inches and fractions. Type in any box and the other two follow.</p>
+  <svg id="tape" tabindex="0" role="slider" aria-label="Steel rule. Drag, tap, or use arrow keys to set the measurement"></svg>
+  <p class="hint">Drag the rule or tap a mark to set it.</p>
+  <div class="fields">
+   <div class="f" id="f-mm"><div class="hd"><label for="mm">mm</label><button class="cp" data-c="mm" aria-label="Copy millimeters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+    <input id="mm" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="19.05"></div>
+   <div class="f" id="f-dec"><div class="hd"><label for="dec">Inches</label><button class="cp" data-c="dec" aria-label="Copy decimal inches"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+    <input id="dec" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0.75"></div>
+   <div class="f" id="f-frac"><div class="hd"><label for="frac">Fraction</label><button class="cp" data-c="frac" aria-label="Copy fraction"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+    <input id="frac" autocomplete="off" spellcheck="false" placeholder="3/4"></div>
+  </div>
+  <div id="note" aria-live="polite"></div>
+ </div>
+</header>
+
+<style>
+#more h2{font-size:28px;margin-bottom:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:4px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);text-align:left;line-height:1.2}
+.chips button:hover{border-color:var(--ink)}
+.chips b{display:block;font:700 19px "Barlow Condensed",sans-serif}
+.chips small{color:var(--muted);font-size:13px}
+.rec{list-style:none;margin:0;padding:0}
+.rec li button{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;min-height:44px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:600 18px "Barlow Condensed",sans-serif}
+.rec li button:hover{background:var(--line)}
+.rec .empty{color:var(--muted);padding:8px 0}
+.rh{display:flex;justify-content:space-between;align-items:baseline}
+.rh button{border:0;background:none;color:var(--muted);text-decoration:underline;min-height:44px}
+.help{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;max-width:80ch}
+.help code{font-family:inherit;font-weight:600;color:var(--ink)}
+</style>
+<section id="more" class="band">
+ <div class="wrap">
+  <div class="cols">
+   <div>
+    <h2>Common sizes</h2>
+    <div class="chips" id="chips"></div>
+   </div>
+   <div>
+    <div class="rh"><h2>Recent</h2><button id="clr">Clear</button></div>
+    <ul class="rec" id="rec"></ul>
+   </div>
+  </div>
+  <p class="help">Each box understands <code>19.05</code>, <code>19.05mm</code>, <code>1.9cm</code>, <code>3/4</code>, <code>1-3/4</code>, <code>1 3/4</code>, <code>34.5"</code> and <code>2' 10-1/2</code>. You can also do math: <code>12 x 52</code>, <code>34-1/2 - 3/4</code>, <code>(96 - 1-1/2) / 3</code>, <code>2 x 18mm</code>. Keep spaces around a minus sign so <code>12 - 3/4</code> subtracts while <code>1-3/4</code> stays one and three quarters. Press Enter to turn the math into the answer. A unit on the end overrides the box, so typing <code>18mm</code> into the fraction box works too. When a fraction is rounded, the note under it says how long or short it is against the true size.</p>
+ </div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const box={mm:[$('mm'),'mm'],dec:[$('dec'),'in'],frac:[$('frac'),'in']};
+const svg=$('tape');
+const CPY='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>',CHK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+document.addEventListener('click',e=>{const d=$('set');if(d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('set').open=false});
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let den=[8,16,32,64].includes(+ls.get('mc-den'))?+ls.get('mc-den'):16;
+let cur=parseFloat(ls.get('mc-cur'));if(!(cur>=0))cur=0.75;
+let exprIn=false,src='none',acc='#e2372b',ppiNow=100;
+let recent=[];try{recent=JSON.parse(ls.get('mc-recent')||'[]').filter(n=>typeof n==='number')}catch(e){recent=[]}
+
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const num=(x,d)=>String(+x.toFixed(d));
+function fstr(t){const w=Math.floor(t/den),n=t%den;if(!n)return String(w);const g=gcd(n,den);return (w?w+'-':'')+(n/g)+'/'+(den/g)}
+function ftin(x){const t=Math.round(x*den),ft=Math.floor(t/(12*den)),r=t-ft*12*den;const f=fstr(r);return ft+"' "+(r>0&&r<den?'0-'+f:f)+'"'}
+
+let isExpr=false;
+function parse(str,unit){
+ // Accepts plain sizes and math: 12 x 52, 34-1/2 - 3/4, (24 - 3/4) / 2, 2' 10-1/2 + 18mm
+ isExpr=false;
+ let s=String(str).toLowerCase().trim().replace(/=+$/,'').trim();if(!s)return null;
+ s=s.replace(/[\u00d7x*]/g,'*').replace(/\u00f7/g,'/').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u201c\u201d\u2033]/g,'"').replace(/[\u2018\u2019\u2032]/g,"'").replace(/,/g,'');
+ s=s.replace(/('|ft|feet)\s*-\s*(?=[\d.])/g,'$1 '); // architectural 2'-10 1/2 means feet plus inches
+ // mixed numbers: 1-3/4 (hyphen, no spaces) or 1 3/4 (space) stay one number; "12 - 3/4" is subtraction
+ s=s.replace(/(\d+(?:\.\d+)?)(?:-|\s+)(\d+)\s*\/\s*(\d+)/g,(m,w,n,d)=>+d?' '+(+w+n/d)+' ':' NaN ');
+ const re=/\s*(?:(\d+\.?\d*|\.\d+)\s*(mm|cm|inches|inch|in|"|feet|ft|')?|([-+*/()]))/y,tk=[];
+ let i=0;
+ while(i<s.length){
+  if(/^\s+$/.test(s.slice(i)))break;
+  re.lastIndex=i;const m=re.exec(s);if(!m||m[0]==='')return null;i=re.lastIndex;
+  if(m[1]!==undefined){
+   const p=tk[tk.length-1];
+   if(p&&p.t==='n'){if(p.u==='ft'||p.u==="'")tk.push({t:'+'});else return null}
+   tk.push({t:'n',v:+m[1],u:m[2]||''});
+  }else tk.push({t:m[3]});
+ }
+ if(s.includes('NaN')||!tk.length)return null;
+ const ops=tk.filter(t=>t.t!=='n').map(t=>t.t).join('');
+ isExpr=!(ops===''||(ops==='/'&&tk.length===3&&!tk[0].u)||(ops==='+'&&(tk[0].u==='ft'||tk[0].u==="'")));
+ const toBox=(v,u)=>{if(!u)return v;const inch=u==='mm'?v/25.4:u==='cm'?v/2.54:(u==='ft'||u==='feet'||u==="'")?v*12:v;return unit==='mm'?inch*25.4:inch};
+ let k=0;
+ const peek=()=>tk[k]&&tk[k].t,next=()=>tk[k++];
+ function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=next().t,r=term();v=o==='+'?v+r:v-r}return v}
+ function term(){let v=fac();while(peek()==='*'||peek()==='/'){const o=next().t,r=fac();v=o==='*'?v*r:v/r}return v}
+ function fac(){const t=next();if(!t)return NaN;if(t.t==='-')return -fac();if(t.t==='+')return fac();
+  if(t.t==='('){const v=expr();if(peek()!==')')return NaN;next();return v}
+  if(t.t==='n')return toBox(t.v,t.u);return NaN}
+ const r=expr();
+ if(k!==tk.length||!isFinite(r)||r<0)return null;
+ return unit==='mm'?r/25.4:unit==='cm'?r/2.54:r;
+}
+
+function update(k){
+ const [el,u]=box[k],f=$('f-'+k),v=parse(el.value,u);
+ if(v===null){
+  f.classList.toggle('bad',el.value.trim()!=='');
+  $('note').textContent=el.value.trim()?"Can't read that. Try 19.05, 3/4, 1-3/4, 18mm or 12 x 52":'';$('note').classList.toggle('bad',!!el.value.trim());
+  return;
+ }
+ f.classList.remove('bad');cur=v;src=k;exprIn=isExpr;render();
+}
+
+function render(){
+ for(const k in box)if(k!==src)$('f-'+k).classList.remove('bad');
+ const t=Math.round(cur*den);
+ if(src!=='mm')box.mm[0].value=num(cur*25.4,2);
+ if(src!=='dec')box.dec[0].value=num(cur,4);
+ if(src!=='frac')box.frac[0].value=fstr(t);
+ let fm;
+ if(src==='frac'&&!exprIn)fm=cur>=12?'= '+ftin(cur):'';
+ else{
+  const e=(t/den-cur)*25.4;
+  if(Math.abs(e)<0.005)fm='Exact at 1/'+den;
+  else{
+   const lo=Math.floor(cur*den),hi=Math.ceil(cur*den);
+   fm='Fraction runs '+(e>0?'long':'short')+' by '+num(Math.abs(e),2)+' mm \u00b7 between '+fstr(lo)+'" and '+fstr(hi)+'"';
+  }
+  if(cur>=12)fm+=' \u00b7 '+ftin(cur);
+ }
+ if(exprIn&&src in box)fm='= '+(src==='mm'?num(cur*25.4,2)+' mm':src==='dec'?num(cur,4)+'"':fstr(Math.round(cur*den))+'"')+(fm?' \u00b7 '+fm:'');
+ $('note').textContent=fm;$('note').classList.remove('bad');
+ $('prec').value=String(den);
+ ls.set('mc-cur',String(cur));
+ draw();
+}
+
+function draw(){
+ const w=svg.clientWidth||600,h=150;svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const ppi=ppiNow=Math.max(96,Math.min(220,w/3.4)),span=w/ppi,st=cur-span/2,X=i=>((i-st)*ppi).toFixed(1);
+ const top=36,bot=128,K='#111418',x0=Math.max(-10,+X(0)),rw=w+10-x0;
+ let o='<defs><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset=".45" stop-color="#dde1e6"/><stop offset="1" stop-color="#b9c0c8"/></linearGradient></defs>';
+ o+='<rect x="'+x0+'" y="'+(bot+3)+'" width="'+rw+'" height="8" rx="4" fill="#000" opacity=".35"/><rect x="'+x0+'" y="'+top+'" width="'+rw+'" height="'+(bot-top)+'" rx="5" fill="url(#st)"/><rect x="'+x0+'" y="'+top+'" width="'+rw+'" height="2" fill="#fff" opacity=".9"/>';
+ for(let i=Math.max(0,Math.ceil(st*16));i<=(st+span)*16;i++){
+  const x=X(i/16),L=i%16?i%8?i%4?i%2?10:15:21:28:40;
+  o+='<line x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="'+(top+L)+'" stroke="'+K+'" stroke-width="'+(i%16?1:2)+'"/>';
+  if(i%16===0&&i){const n=i/16;o+='<text x="'+(+x+4)+'" y="'+(top+42)+'" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="22" fill="'+(n%16===0?acc:K)+'">'+n+'</text>'}
+ }
+ for(let j=Math.max(0,Math.ceil(st*25.4));j<=(st+span)*25.4;j++){
+  const x=X(j/25.4),L=j%10?j%5?7:12:19;
+  o+='<line x1="'+x+'" x2="'+x+'" y1="'+(bot-L)+'" y2="'+bot+'" stroke="'+K+'" stroke-width="'+(j%10?.8:1.4)+'"/>';
+  if(j%10===0&&j)o+='<text x="'+(+x+3)+'" y="'+(bot-22)+'" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="14" fill="'+K+'">'+j+'</text>';
+ }
+ const tx=Math.max(6,x0+6);
+ o+='<rect x="'+(tx-2)+'" y="'+(top+48)+'" width="30" height="40" fill="#d6dade"/><text x="'+tx+'" y="'+(top+62)+'" font-family="Barlow,sans-serif" font-weight="600" font-size="13" fill="'+K+'">in</text><text x="'+tx+'" y="'+(top+82)+'" font-family="Barlow,sans-serif" font-weight="600" font-size="13" fill="'+K+'">mm</text>';
+ const mx=w/2,lab=(src==='frac'&&box.frac[0].value.trim()?box.frac[0].value.trim().replace(/"$/,''):fstr(Math.round(cur*den)))+'"  \u00b7  '+num(cur*25.4,2)+' mm',lw=lab.length*9+24;
+ o+='<line x1="'+mx+'" x2="'+mx+'" y1="28" y2="'+(bot+8)+'" stroke="'+acc+'" stroke-width="2.5"/>';
+ o+='<rect x="'+(mx-lw/2)+'" y="2" width="'+lw+'" height="28" rx="14" fill="'+acc+'"/><text x="'+mx+'" y="22" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="19" fill="#fff">'+lab+'</text>';
+ svg.innerHTML=o;
+}
+
+function remember(){
+ const r=+cur.toFixed(6);
+ recent=[r,...recent.filter(n=>Math.abs(n-r)>1e-6)].slice(0,8);
+ ls.set('mc-recent',JSON.stringify(recent));showRecent();
+}
+function showRecent(){
+ $('rec').innerHTML=recent.length?recent.map((n,i)=>'<li><button data-i="'+i+'"><span>'+num(n*25.4,2)+' mm</span><span>'+num(n,4)+'"</span><span>'+fstr(Math.round(n*den))+'"</span></button></li>').join(''):'<li class="empty">Conversions you finish (Enter or tap away) show up here.</li>';
+}
+
+const sizes=[['1/4"','ply / back panel',.25],['1/2"','',.5],['23/32"','"3/4" ply',23/32],['3/4"','',.75],['18 mm','metric sheet',18],['32 mm','system spacing',32],['35 mm','hinge cup',35],['1-1/2"','face frame stile',1.5],['12"','upper depth',12],['24"','base depth',24],['34-1/2"','base height',34.5],['54"','floor to uppers',54]];
+$('chips').innerHTML=sizes.map((s,i)=>'<button data-i="'+i+'"><b>'+s[0]+'</b>'+(s[1]?'<small>'+s[1]+'</small>':'')+'</button>').join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=sizes[b.dataset.i];cur=s[0].includes('mm')?s[2]/25.4:s[2];src='none';render();remember()});
+$('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=recent[b.dataset.i];src='none';render()});
+$('clr').addEventListener('click',()=>{recent=[];ls.set('mc-recent','[]');showRecent()});
+
+for(const k in box){
+ box[k][0].addEventListener('input',()=>update(k));
+ box[k][0].addEventListener('change',()=>{if(!$('f-'+k).classList.contains('bad')&&box[k][0].value.trim())remember()});
+ box[k][0].addEventListener('focus',()=>box[k][0].select());
+ box[k][0].addEventListener('keydown',e=>{if(e.key==='Enter'&&exprIn&&src===k&&!$('f-'+k).classList.contains('bad')){src='none';exprIn=false;render();remember()}});
+}
+$('prec').addEventListener('change',e=>{den=+e.target.value;ls.set('mc-den',String(den));render();showRecent()});
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+ const v=box[b.dataset.c][0].value;try{await navigator.clipboard.writeText(v);b.classList.add('ok');b.innerHTML=CHK}catch(e){box[b.dataset.c][0].select()}
+ setTimeout(()=>{b.classList.remove('ok');b.innerHTML=CPY},1400);
+}));
+
+// Themes
+const themes={
+ graphite:['Graphite','#171b21','#2b323c','#f2f4f7','#aeb6c0','#222830','#3a424d',1,'#e2372b'],
+ midnight:['Midnight','#050607','#17191c','#f5f5f5','#a3a3a3','#141618','#2e3236',1,'#ff453a'],
+ blueprint:['Blueprint','#2463a6','#4a8fd4','#ffffff','#dce9f7','#1b4f8a','#6b9dd3',1,'#ff5a4e'],
+ bplight:['Blueprint light','#e9f1fa','#fbfdff','#14324f','#4f6c8c','#ffffff','#b8cbe0',0,'#d7261e'],
+ walnut:['Walnut','#24180f','#46301f','#f6eee6','#cdb9a5','#33241a','#5a4231',1,'#e8943a'],
+ shop:['Shop green','#0f1e17','#1f3a2b','#eef6f1','#a7c2b3','#183026','#2f5443',1,'#3ccf7a'],
+ slate:['Slate blue','#1c2233','#34405e','#f1f3fa','#b2bad0','#262e44','#454f6e',1,'#f2545b'],
+ daylight:['Daylight','#ffffff','#eef1f5','#15181d','#5b6470','#f3f5f8','#c9cfd6',0,'#d7261e']
+};
+const sel=$('theme'),root=document.documentElement.style,topEl=$('top');
+sel.innerHTML=Object.entries(themes).map(([k,t])=>'<option value="'+k+'">'+t[0]+'</option>').join('');
+function applyTheme(k){
+ if(!themes[k])k='graphite';
+ const [,band,glow,ink,sub,field,fline,dark,a]=themes[k];
+ const vars={'--band':band,'--glow':glow,'--bink':ink,'--bsub':sub,'--field':field,'--fline':fline,'--red':a,
+  '--panel':dark?'rgba(255,255,255,.04)':'rgba(0,0,0,.025)','--pline':dark?'rgba(255,255,255,.08)':'rgba(0,0,0,.09)'};
+ for(const v in vars)root.setProperty(v,vars[v]);
+ topEl.style.colorScheme=dark?'dark':'light';topEl.classList.toggle('bp',k==='blueprint');topEl.classList.toggle('bpl',k==='bplight');
+ acc=a;sel.value=k;document.querySelector('meta[name=theme-color]').content=band;ls.set('mc-theme',k);draw();
+}
+sel.addEventListener('change',()=>applyTheme(sel.value));
+
+// Drag / tap / keys on the rule
+const snap=v=>Math.max(0,Math.round(v*den)/den);
+function setVal(v){cur=v;src='none';render()}
+let drag=null,kt;
+svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,v:cur,moved:false};try{svg.setPointerCapture(e.pointerId)}catch(_){}svg.classList.add('drag')});
+svg.addEventListener('pointermove',e=>{
+ if(!drag)return;const dx=e.clientX-drag.x;
+ if(Math.abs(dx)>4)drag.moved=true;
+ if(drag.moved)setVal(snap(drag.v-dx/ppiNow));
+});
+svg.addEventListener('pointerup',e=>{
+ if(!drag)return;
+ if(!drag.moved){const r=svg.getBoundingClientRect();setVal(snap(cur+(e.clientX-r.left-r.width/2)/ppiNow))}
+ drag=null;svg.classList.remove('drag');remember();
+});
+svg.addEventListener('pointercancel',()=>{drag=null;svg.classList.remove('drag')});
+svg.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();
+ const step=e.shiftKey?1:1/den;setVal(snap(cur+(e.key==='ArrowRight'?step:-step)));
+ clearTimeout(kt);kt=setTimeout(remember,900);
+});
+
+applyTheme(ls.get('mc-theme'));
+render();showRecent();
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
