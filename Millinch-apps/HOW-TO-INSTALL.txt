@@ -1,0 +1,23 @@
+MILLINCH + MILLINCH PRO (one upload, two apps)
+
+  Millinch      -> https://YOUR-USERNAME.github.io/millinch/       (share with friends)
+  Millinch Pro  -> https://YOUR-USERNAME.github.io/millinch/pro/   (yours: saved dimensions)
+
+1. GitHub Pages (one time)
+   - github.com > + > New repository > name it "millinch" > Public > Create.
+   - Add file > Upload files: drag in EVERYTHING in this folder, including the
+     "fonts" and "pro" folders. Commit.
+   - Settings > Pages > Source "Deploy from a branch" > main > / (root) > Save.
+
+2. iPhone/iPad: open each link in Safari > Share > Add to Home Screen.
+   Open each once while online; after that they work with no signal.
+   Mac: open the link in Safari > File > Add to Dock.
+
+3. Your saved dimensions live ON THE DEVICE, not on GitHub. Nobody who visits
+   the link can see them. iPhone and Mac each keep their own list.
+   To move or back up: Settings (sliders icon) > Backup > Download, then
+   Restore on the other device. Back up now and then.
+
+Updating later: replace the changed files, then bump the version name in that
+app's sw.js (millinch-v1 -> millinch-v2, or millinch-pro-v1 -> millinch-pro-v2).
+Close and reopen the app twice to see the update.
