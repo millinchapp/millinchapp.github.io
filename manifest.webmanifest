@@ -1,6 +1,6 @@
 {
- "name": "Millinch Pro",
- "short_name": "Millinch Pro",
+ "name": "Millinch",
+ "short_name": "Millinch",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
